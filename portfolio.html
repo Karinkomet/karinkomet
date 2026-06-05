@@ -3,559 +3,724 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio – Karin Nyman / @karinkomet</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <title>Karin Nyman – Social Media Expert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
 
+  <style>
     :root {
-      --midnight: #0B192C;
-      --pink:     #FF007F;
-      --orange:   #FF7F3E;
-      --cream:    #F7EFE5;
-      --mid:      #162840;
-      --muted:    #8fa3bb;
-      --border:   rgba(247,239,229,.08);
+      --bg:     #0D0D0D;
+      --gold:   #F5C842;
+      --red:    #E8563A;
+      --cream:  #F0EBE3;
+      --dim:    #3A3530;
+      --muted:  #787068;
+      --card:   #131313;
+      --line:   rgba(245,200,66,.18);
     }
 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--midnight);
+      background: var(--bg);
       color: var(--cream);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.6;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    /* ── CUSTOM CURSOR ── */
+    #cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform .1s, width .2s, height .2s;
+      box-shadow: 0 0 12px var(--gold), 0 0 28px rgba(245,200,66,.4);
+    }
+    #cursor-trail {
+      position: fixed;
+      width: 3px; height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      pointer-events: none;
+      z-index: 9998;
+      transform-origin: top center;
+      opacity: .5;
     }
 
     /* ── NAV ── */
     nav {
-      position: sticky;
-      top: 0;
+      position: fixed;
+      top: 0; left: 0; right: 0;
       z-index: 100;
-      background: rgba(11,25,44,.92);
-      backdrop-filter: blur(12px);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.25rem 3rem;
-      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 3rem;
+      mix-blend-mode: normal;
     }
 
     .logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
+      font-family: 'Anton', sans-serif;
       font-size: 1.1rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
+      letter-spacing: .12em;
       color: var(--cream);
       text-decoration: none;
     }
-    .logo span { color: var(--pink); }
+    .logo em {
+      font-style: normal;
+      color: var(--gold);
+    }
 
-    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
     nav a {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: .8rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem;
       font-weight: 600;
-      letter-spacing: .12em;
+      letter-spacing: .2em;
       text-transform: uppercase;
       color: var(--muted);
       text-decoration: none;
       transition: color .2s;
     }
     nav a:hover { color: var(--cream); }
-    nav a.active { color: var(--pink); }
 
     /* ── HERO ── */
     .hero {
-      min-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 6rem 3rem;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: 0 3rem 4rem;
       position: relative;
       overflow: hidden;
     }
 
-    .hero-bg {
+    .hero-ghost {
       position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 80% 40%, rgba(255,0,127,.08) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 60% at 20% 70%, rgba(11,25,44,0) 0%, transparent 80%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -52%);
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(180px, 28vw, 380px);
+      line-height: .85;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(245,200,66,.07);
+      white-space: nowrap;
       pointer-events: none;
+      user-select: none;
+      letter-spacing: -.02em;
     }
 
-    /* Star field */
-    .stars {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-    .star {
-      position: absolute;
-      width: 2px; height: 2px;
-      background: var(--cream);
-      border-radius: 50%;
-      opacity: .4;
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-top: 12vh;
     }
 
-    /* Comet trails */
-    .trail {
-      position: absolute;
-      height: 1.5px;
-      background: linear-gradient(to right, transparent, var(--pink));
-      border-radius: 999px;
-      opacity: .4;
-      pointer-events: none;
-    }
-    .trail::after {
-      content: '';
-      position: absolute;
-      right: 0; top: 50%;
-      transform: translateY(-50%);
-      width: 5px; height: 5px;
-      background: var(--pink);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--pink), 0 0 20px var(--pink);
-    }
-    .t1 { width: 140px; top: 18%; right: 15%; transform: rotate(-22deg); }
-    .t2 { width: 80px;  top: 55%; right: 30%; transform: rotate(-15deg); opacity: .2; }
-    .t3 { width: 200px; top: 78%; right: 5%;  transform: rotate(-30deg); opacity: .15; }
-
-    .hero-label {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: .75rem;
-      font-weight: 700;
-      letter-spacing: .22em;
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .3em;
       text-transform: uppercase;
-      color: var(--pink);
-      margin-bottom: 1.25rem;
-    }
-
-    .hero h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.8rem, 7vw, 6rem);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .02em;
-      line-height: 1.05;
-      max-width: 820px;
+      color: var(--gold);
       margin-bottom: 1.5rem;
     }
 
-    .hero h1 em {
-      font-style: normal;
-      color: var(--pink);
+    h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(4rem, 12vw, 11rem);
+      line-height: .9;
+      letter-spacing: -.01em;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin-bottom: 2.5rem;
+    }
+
+    h1 .line2 {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--cream);
     }
 
     .hero-sub {
-      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 1.8vw, 1.3rem);
+      font-style: italic;
       color: var(--muted);
-      max-width: 520px;
+      max-width: 480px;
       line-height: 1.7;
-      margin-bottom: 2.5rem;
+    }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid var(--line);
+      padding-top: 2rem;
     }
 
     .hero-stats {
       display: flex;
-      gap: 3rem;
-      flex-wrap: wrap;
+      gap: 4rem;
     }
 
-    .stat-item {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .stat-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-      font-weight: 700;
-      color: var(--cream);
+    .hero-stat-num {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--gold);
       line-height: 1;
+      display: block;
     }
 
-    .stat-num span { color: var(--pink); }
-
-    .stat-label {
-      font-size: .75rem;
+    .hero-stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
       color: var(--muted);
-      letter-spacing: .08em;
-      text-transform: uppercase;
       margin-top: .3rem;
+      display: block;
     }
 
-    /* ── SECTION HEADER ── */
-    .section-header {
-      text-align: center;
-      margin-bottom: 3.5rem;
-    }
-
-    .section-label {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: .72rem;
-      font-weight: 700;
-      letter-spacing: .22em;
+    .scroll-hint {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .25em;
       text-transform: uppercase;
-      color: var(--pink);
-      margin-bottom: .75rem;
+      color: var(--dim);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
     }
 
-    .section-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
-      font-weight: 700;
+    /* ── TICKER ── */
+    .ticker {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      padding: .9rem 0;
+      background: var(--bg);
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      animation: ticker 28s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker-item {
+      font-family: 'Anton', sans-serif;
+      font-size: 1rem;
+      letter-spacing: .15em;
       text-transform: uppercase;
-      letter-spacing: .04em;
+      color: var(--dim);
+      padding: 0 2.5rem;
+      flex-shrink: 0;
+    }
+
+    .ticker-item .dot {
+      color: var(--gold);
+      margin-left: 2.5rem;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
     }
 
     /* ── CASES ── */
     .cases-section {
-      padding: 7rem 3rem;
+      padding: 8rem 0;
+    }
+
+    .cases-header {
+      padding: 0 3rem 5rem;
+      display: flex;
+      align-items: baseline;
+      gap: 2rem;
+    }
+
+    .cases-header h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      text-transform: uppercase;
+      letter-spacing: -.01em;
+    }
+
+    .cases-header .count {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* Case row */
+    .case-row {
+      border-top: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .case-row:last-child { border-bottom: 1px solid var(--line); }
+
+    .case-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 420px;
+      transition: background .35s;
+    }
+
+    .case-row:hover .case-inner { background: var(--card); }
+
+    .case-left {
+      padding: 3.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--line);
+    }
+
+    .case-num-bg {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(4rem, 10vw, 9rem);
+      line-height: .85;
+      letter-spacing: -.02em;
+      color: var(--gold);
+      display: block;
+      transition: transform .4s cubic-bezier(.16,1,.3,1);
+    }
+
+    .case-row:hover .case-num-bg { transform: scale(1.03) translateX(4px); }
+
+    .case-num-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: .4rem;
+      display: block;
+    }
+
+    .case-meta {
+      margin-top: auto;
+    }
+
+    .case-client {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .5rem;
+    }
+
+    .case-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+      text-transform: uppercase;
+      letter-spacing: .01em;
+      line-height: 1.05;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .case-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 440px;
+    }
+
+    .case-secondary-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .sec-stat-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.5rem;
+      color: var(--cream);
+      display: block;
+    }
+
+    .sec-stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: .2rem;
+      display: block;
+    }
+
+    /* Case right – video or image */
+    .case-right {
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .video-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+      height: 100%;
+    }
+
+    .video-grid-1 {
+      display: flex;
+      justify-content: center;
+    }
+
+    .ig-wrap {
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1a1a1a;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    .ig-wrap .instagram-media {
+      margin: 0 !important;
+      min-width: 0 !important;
+      width: 100% !important;
+    }
+
+    .no-video-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      min-height: 200px;
+    }
+
+    .platform-tags {
+      display: flex;
+      gap: .6rem;
+      flex-wrap: wrap;
+    }
+
+    .ptag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: .3rem .8rem;
+      border-radius: 2px;
+      border: 1px solid;
+    }
+
+    .ptag-ig  { color: #E1306C; border-color: rgba(225,48,108,.3); }
+    .ptag-fb  { color: #7b9ed9; border-color: rgba(123,158,217,.3); }
+    .ptag-yt  { color: #FF4444; border-color: rgba(255,68,68,.3); }
+
+    /* ── NUMBERS BAND ── */
+    .numbers-band {
+      background: var(--gold);
+      padding: 5rem 3rem;
+    }
+
+    .numbers-band-inner {
       max-width: 1200px;
       margin: 0 auto;
     }
 
-    /* Filter tabs */
-    .filter-tabs {
-      display: flex;
-      gap: .75rem;
-      justify-content: center;
-      flex-wrap: wrap;
+    .numbers-band h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      font-style: italic;
+      color: rgba(13,13,13,.6);
       margin-bottom: 3.5rem;
+      font-weight: 300;
     }
 
-    .filter-btn {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: .75rem;
-      font-weight: 600;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      background: transparent;
-      border: 1px solid rgba(247,239,229,.18);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: .5rem 1.25rem;
-      cursor: pointer;
-      transition: all .2s;
-    }
-    .filter-btn:hover, .filter-btn.active {
-      background: var(--pink);
-      border-color: var(--pink);
-      color: #fff;
-    }
-
-    /* Case grid */
-    .cases-grid {
+    .numbers-row {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
     }
 
-    .case-card {
-      background: var(--mid);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: transform .25s, border-color .25s, box-shadow .25s;
-      cursor: default;
+    .num-item {
+      padding: 0 2.5rem 0 0;
+      border-right: 1px solid rgba(13,13,13,.15);
     }
 
-    .case-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255,0,127,.3);
-      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+    .num-item:first-child { padding-left: 0; }
+    .num-item:last-child { border-right: none; padding-right: 0; }
+
+    .big-num {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      color: #0D0D0D;
+      line-height: 1;
+      display: block;
     }
 
-    .case-card.featured {
-      grid-column: span 2;
-    }
-
-    .card-header {
-      padding: 1.75rem 1.75rem 1.25rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .card-tags {
-      display: flex;
-      gap: .5rem;
-      flex-wrap: wrap;
-      margin-bottom: .85rem;
-    }
-
-    .tag {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: .65rem;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      padding: .25rem .7rem;
-      border-radius: 999px;
-    }
-
-    .tag-ig  { background: rgba(255,0,127,.15); color: var(--pink); }
-    .tag-fb  { background: rgba(66,103,178,.2); color: #7b9ed9; }
-    .tag-yt  { background: rgba(255,0,0,.12); color: #ff6b6b; }
-    .tag-cat { background: rgba(255,127,62,.15); color: var(--orange); }
-
-    .card-client {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: .7rem;
+    .big-num-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem;
       font-weight: 600;
-      letter-spacing: .14em;
+      letter-spacing: .2em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: .4rem;
+      color: rgba(13,13,13,.55);
+      margin-top: .6rem;
+      display: block;
     }
 
-    .card-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--cream);
-      line-height: 1.3;
-    }
-
-    .card-body {
-      padding: 1.25rem 1.75rem 1.75rem;
-    }
-
-    .card-desc {
-      font-size: .88rem;
-      color: var(--muted);
-      line-height: 1.65;
-      margin-bottom: 1.25rem;
-    }
-
-    .card-results {
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    .result-item {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .result-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--cream);
-      line-height: 1;
-    }
-
-    .result-num.highlight { color: var(--pink); }
-
-    .result-label {
-      font-size: .7rem;
-      color: var(--muted);
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      margin-top: .2rem;
-    }
-
-    /* ── HIGHLIGHT BAND ── */
-    .highlight-band {
-      background: var(--pink);
-      padding: 5rem 3rem;
-      text-align: center;
-    }
-
-    .highlight-band h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.4rem, 3vw, 2.2rem);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      color: #fff;
-      margin-bottom: 2.5rem;
-    }
-
-    .highlight-nums {
-      display: flex;
-      justify-content: center;
-      gap: 5rem;
-      flex-wrap: wrap;
-    }
-
-    .hl-item { display: flex; flex-direction: column; align-items: center; }
-
-    .hl-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
-      font-weight: 700;
-      color: #fff;
-      line-height: 1;
-    }
-
-    .hl-label {
-      font-size: .8rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,.7);
-      margin-top: .4rem;
-    }
-
-    /* ── CLIENTS ── */
+    /* ── CLIENTS MARQUEE ── */
     .clients-section {
-      padding: 6rem 3rem;
-      max-width: 1000px;
-      margin: 0 auto;
-      text-align: center;
+      padding: 6rem 0;
     }
 
-    .clients-grid {
+    .clients-header {
+      padding: 0 3rem 3rem;
+    }
+
+    .clients-header p {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .clients-list {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 1rem;
-      margin-top: 3rem;
+      gap: 0;
     }
 
-    .client-chip {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: .8rem;
-      font-weight: 600;
-      letter-spacing: .1em;
+    .client-name {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(1.2rem, 3vw, 2.2rem);
       text-transform: uppercase;
-      border: 1px solid rgba(247,239,229,.18);
-      border-radius: 999px;
-      padding: .6rem 1.5rem;
-      color: var(--muted);
-      transition: all .2s;
+      letter-spacing: .02em;
+      color: var(--dim);
+      padding: .6rem 2rem;
+      border: 1px solid var(--line);
+      transition: color .2s, background .2s;
+      margin: -1px 0 0 -1px;
     }
 
-    .client-chip:hover {
-      border-color: var(--pink);
-      color: var(--cream);
+    .client-name:hover {
+      color: var(--gold);
+      background: rgba(245,200,66,.04);
     }
 
     /* ── ABOUT ── */
     .about-section {
-      padding: 7rem 3rem;
-      max-width: 1100px;
-      margin: 0 auto;
+      padding: 8rem 3rem;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6rem;
-      align-items: center;
+      gap: 8rem;
+      align-items: start;
+      border-top: 1px solid var(--line);
     }
 
-    .about-text .section-label { text-align: left; margin-bottom: .75rem; }
+    .about-left {}
 
-    .about-text h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
-      font-weight: 700;
+    .about-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .3em;
       text-transform: uppercase;
-      letter-spacing: .04em;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .about-left h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      text-transform: uppercase;
+      letter-spacing: -.01em;
+      line-height: .95;
+      margin-bottom: 3rem;
+    }
+
+    .about-left h2 em {
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .7em;
+      font-weight: 300;
+      display: block;
+      color: var(--muted);
+      text-transform: none;
+      letter-spacing: 0;
+      margin-top: .5rem;
+    }
+
+    .about-right p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: var(--muted);
       margin-bottom: 1.5rem;
     }
 
-    .about-text p {
-      font-size: .95rem;
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 1rem;
+    .about-right p strong {
+      color: var(--cream);
+      font-weight: 600;
     }
 
-    .about-text p strong { color: var(--cream); }
-
-    .services {
-      display: flex;
-      flex-direction: column;
-      gap: .75rem;
-      margin-top: 2rem;
+    .services-list {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .5rem 2rem;
     }
 
-    .service-item {
+    .svc {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--cream);
+      padding: .8rem 0;
+      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
-      gap: .75rem;
-      font-size: .9rem;
-      color: var(--cream);
+      gap: .6rem;
     }
 
-    .service-dot {
-      width: 6px; height: 6px;
-      background: var(--pink);
+    .svc::before {
+      content: '';
+      width: 5px; height: 5px;
+      background: var(--gold);
       border-radius: 50%;
       flex-shrink: 0;
     }
 
-    .about-quote {
-      background: var(--mid);
-      border-left: 3px solid var(--pink);
-      border-radius: 12px;
+    .quote-block {
+      margin-top: 3.5rem;
       padding: 2.5rem;
+      border-left: 3px solid var(--gold);
+      background: rgba(245,200,66,.03);
     }
 
-    .quote-text {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      line-height: 1.65;
+    .quote-block blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      line-height: 1.8;
       color: var(--cream);
       margin-bottom: 1.5rem;
     }
 
-    .quote-source {
-      font-size: .8rem;
+    .quote-block cite {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
       color: var(--muted);
-      letter-spacing: .05em;
+      font-style: normal;
     }
 
     /* ── CTA ── */
     .cta-section {
-      padding: 7rem 3rem;
-      text-align: center;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--line);
+      padding: 8rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3rem;
     }
 
-    .cta-section h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      font-weight: 700;
+    .cta-left h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
       text-transform: uppercase;
-      letter-spacing: .04em;
-      margin-bottom: 1rem;
+      letter-spacing: -.01em;
+      line-height: .95;
     }
 
-    .cta-section p {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 2.5rem;
+    .cta-left h2 span {
+      color: var(--gold);
+      display: block;
     }
 
-    .btn {
-      display: inline-block;
-      background: var(--pink);
-      color: #fff;
-      font-family: 'Space Grotesk', sans-serif;
+    .cta-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      min-width: 260px;
+    }
+
+    .cta-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      font-family: 'Barlow Condensed', sans-serif;
       font-size: .85rem;
-      font-weight: 700;
-      letter-spacing: .14em;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      padding: 1.2rem 1.5rem;
+      border: 1px solid var(--line);
+      transition: border-color .2s, color .2s, background .2s;
+    }
+
+    .cta-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(245,200,66,.04);
+    }
+
+    .cta-link .arrow { font-size: 1rem; transition: transform .2s; }
+    .cta-link:hover .arrow { transform: translateX(4px); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      background: var(--gold);
+      color: #0D0D0D;
+      font-family: 'Anton', sans-serif;
+      font-size: 1rem;
+      letter-spacing: .1em;
       text-transform: uppercase;
       text-decoration: none;
-      padding: 1rem 2.25rem;
-      border-radius: 8px;
-      transition: background .2s, transform .15s, box-shadow .2s;
-      box-shadow: 0 4px 20px rgba(255,0,127,.3);
+      padding: 1.2rem 2.5rem;
+      transition: background .2s, transform .15s;
     }
-    .btn:hover {
-      background: #e6006e;
+
+    .btn-primary:hover {
+      background: #ffd96a;
       transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(255,0,127,.45);
     }
 
     /* ── FOOTER ── */
     footer {
-      background: var(--mid);
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--line);
       padding: 2.5rem 3rem;
       display: flex;
       justify-content: space-between;
@@ -566,185 +731,171 @@
 
     .footer-links {
       display: flex;
-      gap: 2rem;
+      gap: 2.5rem;
       flex-wrap: wrap;
     }
 
     footer a {
-      font-size: .85rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
       color: var(--muted);
       text-decoration: none;
       transition: color .2s;
     }
-    footer a:hover { color: var(--pink); }
+
+    footer a:hover { color: var(--gold); }
 
     footer small {
-      font-size: .75rem;
-      color: rgba(143,163,187,.45);
-      letter-spacing: .05em;
-    }
-
-    /* ── VIDEO EMBEDS ── */
-    .card-videos {
-      padding: 0 1.75rem 1.75rem;
-      border-top: 1px solid var(--border);
-      padding-top: 1.25rem;
-    }
-
-    .video-label {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Barlow Condensed', sans-serif;
       font-size: .68rem;
-      font-weight: 700;
-      letter-spacing: .16em;
+      letter-spacing: .12em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 1rem;
+      color: var(--dim);
     }
 
-    .video-grid {
-      display: grid;
-      gap: 1rem;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    /* ── REVEAL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s cubic-bezier(.16,1,.3,1);
     }
-
-    .video-grid.single {
-      grid-template-columns: minmax(0, 360px);
-    }
-
-    .ig-wrap {
-      border-radius: 12px;
-      overflow: hidden;
-      background: #000;
-      /* Cap height so tall embeds don't blow out the card */
-      max-height: 600px;
-      overflow-y: auto;
-    }
-
-    .ig-wrap .instagram-media {
-      margin: 0 !important;
-      min-width: 0 !important;
-      width: 100% !important;
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
     }
 
     /* ── RESPONSIVE ── */
-    @media (max-width: 800px) {
-      nav { padding: 1rem 1.5rem; }
-      nav ul { gap: 1.25rem; }
-      .hero, .cases-section, .clients-section, .cta-section { padding-left: 1.5rem; padding-right: 1.5rem; }
-      .case-card.featured { grid-column: span 1; }
-      .cases-grid { grid-template-columns: 1fr; }
-      .about-section { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.5rem; }
-      .hero-stats { gap: 2rem; }
-      footer { flex-direction: column; align-items: flex-start; padding: 2rem 1.5rem; }
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      nav ul { gap: 1.5rem; }
+      .hero { padding: 0 1.5rem 3rem; }
+      .case-inner { grid-template-columns: 1fr; }
+      .case-right { display: none; }
+      .numbers-row { grid-template-columns: repeat(2,1fr); gap: 2rem 0; }
+      .num-item { border-right: none; padding: 0; border-bottom: 1px solid rgba(13,13,13,.15); padding-bottom: 1.5rem; }
+      .num-item:last-child, .num-item:nth-last-child(2):nth-child(odd) { border-bottom: none; }
+      .about-section { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+      .cta-section { padding: 4rem 1.5rem; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+      .cases-header { padding: 0 1.5rem 3rem; }
+      .clients-header { padding: 0 1.5rem 2rem; }
     }
   </style>
 </head>
 <body>
 
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
 <!-- NAV -->
 <nav>
-  <a href="#" class="logo">Karin<span>★</span>Komet</a>
+  <a href="#" class="logo">KARIN<em>★</em>KOMET</a>
   <ul>
-    <li><a href="#cases" class="active">Cases</a></li>
-    <li><a href="#om">Om Karin</a></li>
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="#om">Om</a></li>
     <li><a href="kontakt.html">Kontakt</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg"></div>
+  <div class="hero-ghost" aria-hidden="true">4,4M</div>
 
-  <!-- Stars -->
-  <div class="stars">
-    <div class="star" style="top:12%;left:8%;"></div>
-    <div class="star" style="top:25%;left:55%;opacity:.3;"></div>
-    <div class="star" style="top:65%;left:88%;width:3px;height:3px;"></div>
-    <div class="star" style="top:40%;left:72%;opacity:.25;"></div>
-    <div class="star" style="top:80%;left:15%;opacity:.2;"></div>
-    <div class="star" style="top:9%;left:90%;width:3px;height:3px;opacity:.5;"></div>
+  <div class="hero-content reveal">
+    <p class="hero-eyebrow">Senior Social Media Expert · @karinkomet</p>
+    <h1>
+      KARIN
+      <span class="line2">NYMAN</span>
+    </h1>
+    <p class="hero-sub">15+ års erfarenhet av sociala medier inom upplevelseindustrin. Strategi, content och viral räckvidd – med bevisade resultat.</p>
   </div>
 
-  <!-- Comet trails -->
-  <div class="trail t1"></div>
-  <div class="trail t2"></div>
-  <div class="trail t3"></div>
-
-  <p class="hero-label">Portfolio · @karinkomet</p>
-  <h1>Senior<br>Social Media<br><em>Expert</em></h1>
-  <p class="hero-sub">15+ års erfarenhet av sociala medier inom upplevelseindustrin. Strategi, content och viral räckvidd – på riktigt.</p>
-
-  <div class="hero-stats">
-    <div class="stat-item">
-      <span class="stat-num">4,4<span>M</span></span>
-      <span class="stat-label">Organiska visningar – ett inlägg</span>
+  <div class="hero-bottom reveal">
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num">4,4M</span>
+        <span class="hero-stat-label">Visningar – ett inlägg</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">25+</span>
+        <span class="hero-stat-label">Kanaler hanterade</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">15+</span>
+        <span class="hero-stat-label">Års erfarenhet</span>
+      </div>
     </div>
-    <div class="stat-item">
-      <span class="stat-num">25<span>+</span></span>
-      <span class="stat-label">Kanaler hanterade parallellt</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-num">15<span>+</span></span>
-      <span class="stat-label">Års erfarenhet</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-num">30K</span>
-      <span class="stat-label">Nya följare på 2 år – Diggiloo</span>
-    </div>
+    <span class="scroll-hint">Scrolla</span>
   </div>
 </section>
 
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">Diggiloo <span class="dot">★</span></span>
+    <span class="ticker-item">Orup <span class="dot">★</span></span>
+    <span class="ticker-item">Ving <span class="dot">★</span></span>
+    <span class="ticker-item">Klas Hallberg <span class="dot">★</span></span>
+    <span class="ticker-item">Draken Live <span class="dot">★</span></span>
+    <span class="ticker-item">Krall Entertainment <span class="dot">★</span></span>
+    <span class="ticker-item">Berghs <span class="dot">★</span></span>
+    <span class="ticker-item">Solliden Sessions <span class="dot">★</span></span>
+    <span class="ticker-item">Diggiloo <span class="dot">★</span></span>
+    <span class="ticker-item">Orup <span class="dot">★</span></span>
+    <span class="ticker-item">Ving <span class="dot">★</span></span>
+    <span class="ticker-item">Klas Hallberg <span class="dot">★</span></span>
+    <span class="ticker-item">Draken Live <span class="dot">★</span></span>
+    <span class="ticker-item">Krall Entertainment <span class="dot">★</span></span>
+    <span class="ticker-item">Berghs <span class="dot">★</span></span>
+    <span class="ticker-item">Solliden Sessions <span class="dot">★</span></span>
+  </div>
+</div>
+
 <!-- CASES -->
 <section class="cases-section" id="cases">
-  <div class="section-header">
-    <p class="section-label">Uppdrag & resultat</p>
-    <h2 class="section-title">Utvalda cases</h2>
+  <div class="cases-header reveal">
+    <h2>Cases</h2>
+    <span class="count">— utvalda uppdrag</span>
   </div>
 
-  <div class="filter-tabs">
-    <button class="filter-btn active">Alla</button>
-    <button class="filter-btn">Musik & underhållning</button>
-    <button class="filter-btn">Turism & resa</button>
-    <button class="filter-btn">Föreläsning</button>
-  </div>
-
-  <div class="cases-grid">
-
-    <!-- DIGGILOO – FEATURED -->
-    <div class="case-card featured">
-      <div class="card-header">
-        <div class="card-tags">
-          <span class="tag tag-ig">Instagram</span>
-          <span class="tag tag-fb">Facebook</span>
-          <span class="tag tag-cat">Musik & turné</span>
+  <!-- DIGGILOO -->
+  <div class="case-row reveal">
+    <div class="case-inner">
+      <div class="case-left">
+        <div>
+          <span class="case-num-bg">4,4M</span>
+          <span class="case-num-label">Organiska visningar – ett inlägg</span>
         </div>
-        <p class="card-client">Diggiloo</p>
-        <h3 class="card-title">Sveriges största sommarturné – 2023–2025</h3>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">Sveriges mest älskade sommarturné med 130 000+ besökare/år. Karin skapade och publicerade allt innehåll, ökade följarantalet med 30 000 och drev exponeringar från 44 till 50 miljoner på ett år. Toppreelen fick 4,4 miljoner organiska visningar.</p>
-        <div class="card-results">
-          <div class="result-item">
-            <span class="result-num highlight">4,4M</span>
-            <span class="result-label">Visningar – ett inlägg</span>
-          </div>
-          <div class="result-item">
-            <span class="result-num">982K</span>
-            <span class="result-label">Molly Sandén & Benji</span>
-          </div>
-          <div class="result-item">
-            <span class="result-num">739K</span>
-            <span class="result-label">Lazy Horns</span>
-          </div>
-          <div class="result-item">
-            <span class="result-num">+30K</span>
-            <span class="result-label">Nya följare 2023–2025</span>
+        <div class="case-meta">
+          <p class="case-client">Diggiloo · 2023–2025</p>
+          <h3 class="case-title">Sveriges Största Sommarturné</h3>
+          <p class="case-desc">130 000+ besökare/år. Karin drev allt innehåll, ökade följarantalet med 30 000 och lyfte exponeringar från 44 till 50 miljoner på ett år.</p>
+          <div class="case-secondary-stats">
+            <div>
+              <span class="sec-stat-num">982K</span>
+              <span class="sec-stat-label">Molly Sandén & Benji</span>
+            </div>
+            <div>
+              <span class="sec-stat-num">739K</span>
+              <span class="sec-stat-label">Lazy Horns</span>
+            </div>
+            <div>
+              <span class="sec-stat-num">+30K</span>
+              <span class="sec-stat-label">Nya följare</span>
+            </div>
           </div>
         </div>
+        <div class="platform-tags" style="margin-top:1.5rem;">
+          <span class="ptag ptag-ig">Instagram</span>
+          <span class="ptag ptag-fb">Facebook</span>
+        </div>
       </div>
-      <div class="card-videos">
-        <p class="video-label">Utvalda reels</p>
-        <div class="video-grid">
+      <div class="case-right">
+        <div class="video-grid-2">
           <div class="ig-wrap">
             <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/diggiloo/reel/CygFTxbsvuu/" data-instgrm-version="14"></blockquote>
           </div>
@@ -757,269 +908,316 @@
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- ORUP -->
-    <div class="case-card">
-      <div class="card-header">
-        <div class="card-tags">
-          <span class="tag tag-ig">Instagram</span>
-          <span class="tag tag-fb">Facebook</span>
-          <span class="tag tag-cat">Musik & turné</span>
+  <!-- ORUP -->
+  <div class="case-row reveal">
+    <div class="case-inner">
+      <div class="case-left">
+        <div>
+          <span class="case-num-bg">1,3M</span>
+          <span class="case-num-label">Visningar – Facebook</span>
         </div>
-        <p class="card-client">Orup</p>
-        <h3 class="card-title">Orup Bara – Sverigeturné 2024–2025</h3>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">Soloföreställning av den svenska popikonen Orup. BTS-content, artistmöten och viral seeding runt turnén – från Rival i Stockholm till Sverigeturné.</p>
-        <div class="card-results">
-          <div class="result-item">
-            <span class="result-num highlight">1,3M</span>
-            <span class="result-label">Visningar – Facebook</span>
-          </div>
-          <div class="result-item">
-            <span class="result-num">530K</span>
-            <span class="result-label">Medaljen från Kungen</span>
-          </div>
-          <div class="result-item">
-            <span class="result-num">445K</span>
-            <span class="result-label">James Bond-reelen</span>
+        <div class="case-meta">
+          <p class="case-client">Orup · 2024–2025</p>
+          <h3 class="case-title">Orup Bara – Sverigeturné</h3>
+          <p class="case-desc">Soloföreställning av den svenska popikonen Orup. BTS-content och viral seeding – från Rival i Stockholm till hela Sverige.</p>
+          <div class="case-secondary-stats">
+            <div>
+              <span class="sec-stat-num">530K</span>
+              <span class="sec-stat-label">Medaljen från Kungen</span>
+            </div>
+            <div>
+              <span class="sec-stat-num">445K</span>
+              <span class="sec-stat-label">James Bond-reelen</span>
+            </div>
           </div>
         </div>
+        <div class="platform-tags" style="margin-top:1.5rem;">
+          <span class="ptag ptag-ig">Instagram</span>
+          <span class="ptag ptag-fb">Facebook</span>
+        </div>
       </div>
-      <div class="card-videos">
-        <p class="video-label">Utvald reel</p>
-        <div class="video-grid single">
+      <div class="case-right">
+        <div class="video-grid-1">
           <div class="ig-wrap">
             <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DFxRj0yiLRI/" data-instgrm-version="14"></blockquote>
           </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- KLAS HALLBERG -->
-    <div class="case-card">
-      <div class="card-header">
-        <div class="card-tags">
-          <span class="tag tag-ig">Instagram</span>
-          <span class="tag tag-fb">Facebook</span>
-          <span class="tag tag-yt">YouTube</span>
-          <span class="tag tag-cat">Föreläsning</span>
+  <!-- KLAS HALLBERG -->
+  <div class="case-row reveal">
+    <div class="case-inner">
+      <div class="case-left">
+        <div>
+          <span class="case-num-bg">894K</span>
+          <span class="case-num-label">Organiska visningar</span>
         </div>
-        <p class="card-client">Klas Hallberg</p>
-        <h3 class="card-title">Turné 2024–2025 "Att leva innan man dör"</h3>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">Föreläsare med 2 500+ framträdanden. Karin skapade situationsbaserat humor-content från turné och hotell som organiskt nådde hundratusentals.</p>
-        <div class="card-results">
-          <div class="result-item">
-            <span class="result-num highlight">894K</span>
-            <span class="result-label">Åka tåg i sommar</span>
-          </div>
-          <div class="result-item">
-            <span class="result-num">445K</span>
-            <span class="result-label">Handukstorken</span>
-          </div>
-          <div class="result-item">
-            <span class="result-num">343K</span>
-            <span class="result-label">Ur showen</span>
+        <div class="case-meta">
+          <p class="case-client">Klas Hallberg · 2024–2025</p>
+          <h3 class="case-title">Att Leva Innan Man Dör</h3>
+          <p class="case-desc">Föreläsare med 2 500+ framträdanden. Situationsbaserat humor-content från turné och hotell – organiska hundratusentals visningar per inlägg.</p>
+          <div class="case-secondary-stats">
+            <div>
+              <span class="sec-stat-num">445K</span>
+              <span class="sec-stat-label">Handukstorken</span>
+            </div>
+            <div>
+              <span class="sec-stat-num">343K</span>
+              <span class="sec-stat-label">Ur showen</span>
+            </div>
+            <div>
+              <span class="sec-stat-num">305K</span>
+              <span class="sec-stat-label">Gothia Towers</span>
+            </div>
           </div>
         </div>
+        <div class="platform-tags" style="margin-top:1.5rem;">
+          <span class="ptag ptag-ig">Instagram</span>
+          <span class="ptag ptag-fb">Facebook</span>
+          <span class="ptag ptag-yt">YouTube</span>
+        </div>
       </div>
-      <div class="card-videos">
-        <p class="video-label">Utvald reel</p>
-        <div class="video-grid single">
+      <div class="case-right">
+        <div class="video-grid-1">
           <div class="ig-wrap">
             <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/C9JxAwvv2D6/" data-instgrm-version="14"></blockquote>
           </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- DRAKEN LIVE -->
-    <div class="case-card">
-      <div class="card-header">
-        <div class="card-tags">
-          <span class="tag tag-ig">Instagram</span>
-          <span class="tag tag-cat">Musik & scen</span>
+  <!-- DRAKEN LIVE -->
+  <div class="case-row reveal">
+    <div class="case-inner">
+      <div class="case-left">
+        <div>
+          <span class="case-num-bg">1,3M</span>
+          <span class="case-num-label">Dad Harmony – Instagram Reel</span>
         </div>
-        <p class="card-client">Draken Live, Göteborg</p>
-        <h3 class="card-title">Draken Live 2023–2024</h3>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">Ny kulturscen i Göteborgs ikoniska biograf Draken. Karin byggde närvaron från grunden med artister som Peter Jöback, Danny Saucedo, Dad Harmony och internationella komiker.</p>
-        <div class="card-results">
-          <div class="result-item">
-            <span class="result-num highlight">1,3M</span>
-            <span class="result-label">Dad Harmony – reel</span>
-          </div>
-          <div class="result-item">
-            <span class="result-num">100K</span>
-            <span class="result-label">Dad Harmony (uppföljare)</span>
-          </div>
-          <div class="result-item">
-            <span class="result-num">61K</span>
-            <span class="result-label">Jill Johnson – tävling</span>
+        <div class="case-meta">
+          <p class="case-client">Draken Live, Göteborg · 2023–2024</p>
+          <h3 class="case-title">Göteborgs Nya Kulturscen</h3>
+          <p class="case-desc">Byggde närvaron från grunden för Göteborgs nya ikoniska kulturscen. Artister som Peter Jöback, Danny Saucedo, Dad Harmony och internationella komiker.</p>
+          <div class="case-secondary-stats">
+            <div>
+              <span class="sec-stat-num">100K</span>
+              <span class="sec-stat-label">Dad Harmony uppföljare</span>
+            </div>
+            <div>
+              <span class="sec-stat-num">61K</span>
+              <span class="sec-stat-label">Jill Johnson</span>
+            </div>
           </div>
         </div>
+        <div class="platform-tags" style="margin-top:1.5rem;">
+          <span class="ptag ptag-ig">Instagram</span>
+        </div>
       </div>
-      <div class="card-videos">
-        <p class="video-label">Utvald reel</p>
-        <div class="video-grid single">
+      <div class="case-right">
+        <div class="video-grid-1">
           <div class="ig-wrap">
             <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Cya8qFJIkwe/" data-instgrm-version="14"></blockquote>
           </div>
         </div>
       </div>
     </div>
-
-    <!-- VING -->
-    <div class="case-card">
-      <div class="card-header">
-        <div class="card-tags">
-          <span class="tag tag-fb">Facebook</span>
-          <span class="tag tag-yt">YouTube</span>
-          <span class="tag tag-cat">Turism & resa</span>
-        </div>
-        <p class="card-client">Ving</p>
-        <h3 class="card-title">Social media & B2C-engagemang – 2016–2022</h3>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">En av Sveriges största researrangörer. Karin ansvarade för B2C-kommunikation och lanserade Vings VR World 2017 – en av de första Facebook Metaverse-inspirerade reseupplevelserna i Sverige.</p>
-        <div class="card-results">
-          <div class="result-item">
-            <span class="result-num highlight">1,1M</span>
-            <span class="result-label">Business-klass – Facebook</span>
-          </div>
-          <div class="result-item">
-            <span class="result-num">1M</span>
-            <span class="result-label">Business-klass – YouTube</span>
-          </div>
-          <div class="result-item">
-            <span class="result-num">583K</span>
-            <span class="result-label">Maldiverna-posten</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- KRALL ENTERTAINMENT -->
-    <div class="case-card">
-      <div class="card-header">
-        <div class="card-tags">
-          <span class="tag tag-ig">Instagram</span>
-          <span class="tag tag-cat">Musik & underhållning</span>
-        </div>
-        <p class="card-client">Krall Entertainment</p>
-        <h3 class="card-title">Niklas Strömstedt, Lasse Holm & Christmas Night</h3>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">Löpande sociala medier för Krall Entertainments artister och produktioner – från konsertinnehåll till kungliga höjdpunkter.</p>
-        <div class="card-results">
-          <div class="result-item">
-            <span class="result-num highlight">470K</span>
-            <span class="result-label">Lasse Holm – medalj från Kungen</span>
-          </div>
-          <div class="result-item">
-            <span class="result-num">89K</span>
-            <span class="result-label">Niklas Strömstedt</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
   </div>
+
+  <!-- VING -->
+  <div class="case-row reveal">
+    <div class="case-inner">
+      <div class="case-left">
+        <div>
+          <span class="case-num-bg">1,1M</span>
+          <span class="case-num-label">Visningar – Facebook</span>
+        </div>
+        <div class="case-meta">
+          <p class="case-client">Ving · 2016–2022</p>
+          <h3 class="case-title">B2C & Social Innovation</h3>
+          <p class="case-desc">En av Sveriges största researrangörer. Lanserade Vings VR World 2017 – en av de första Facebook Metaverse-inspirerade reseupplevelserna i Sverige.</p>
+          <div class="case-secondary-stats">
+            <div>
+              <span class="sec-stat-num">1M</span>
+              <span class="sec-stat-label">YouTube</span>
+            </div>
+            <div>
+              <span class="sec-stat-num">583K</span>
+              <span class="sec-stat-label">Maldiverna-posten</span>
+            </div>
+          </div>
+        </div>
+        <div class="platform-tags" style="margin-top:1.5rem;">
+          <span class="ptag ptag-fb">Facebook</span>
+          <span class="ptag ptag-yt">YouTube</span>
+        </div>
+      </div>
+      <div class="case-right">
+        <div class="no-video-placeholder">
+          <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--dim);font-size:1.1rem;">2016–2022</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </section>
 
-<!-- HIGHLIGHT BAND -->
-<div class="highlight-band">
-  <h2>Organisk räckvidd som talar för sig självt</h2>
-  <div class="highlight-nums">
-    <div class="hl-item">
-      <span class="hl-num">4,4M</span>
-      <span class="hl-label">Visningar – ett inlägg, utan annonsbudget</span>
-    </div>
-    <div class="hl-item">
-      <span class="hl-num">50M</span>
-      <span class="hl-label">Exponeringar – Diggiloo 2023–2024</span>
-    </div>
-    <div class="hl-item">
-      <span class="hl-num">25+</span>
-      <span class="hl-label">Sociala kanaler hanterade parallellt</span>
-    </div>
-    <div class="hl-item">
-      <span class="hl-num">15+</span>
-      <span class="hl-label">År i branschen</span>
+<!-- NUMBERS BAND -->
+<div class="numbers-band reveal">
+  <div class="numbers-band-inner">
+    <h2>Organisk räckvidd som talar för sig självt.</h2>
+    <div class="numbers-row">
+      <div class="num-item">
+        <span class="big-num">4,4M</span>
+        <span class="big-num-label">Visningar – ett inlägg, noll annonsbudget</span>
+      </div>
+      <div class="num-item">
+        <span class="big-num">50M</span>
+        <span class="big-num-label">Exponeringar Diggiloo 2023–2024</span>
+      </div>
+      <div class="num-item">
+        <span class="big-num">25+</span>
+        <span class="big-num-label">Sociala kanaler parallellt</span>
+      </div>
+      <div class="num-item">
+        <span class="big-num">15+</span>
+        <span class="big-num-label">År i branschen</span>
+      </div>
     </div>
   </div>
 </div>
 
 <!-- CLIENTS -->
-<section class="clients-section">
-  <div class="section-header">
-    <p class="section-label">Kunder & samarbeten</p>
-    <h2 class="section-title">Några jag jobbat med</h2>
+<section class="clients-section reveal">
+  <div class="clients-header">
+    <p>Kunder & samarbeten</p>
   </div>
-  <div class="clients-grid">
-    <span class="client-chip">Diggiloo</span>
-    <span class="client-chip">Ving</span>
-    <span class="client-chip">Orup</span>
-    <span class="client-chip">Klas Hallberg</span>
-    <span class="client-chip">Draken Live</span>
-    <span class="client-chip">Krall Entertainment</span>
-    <span class="client-chip">Solliden Sessions</span>
-    <span class="client-chip">Naturscen Skuleberget</span>
-    <span class="client-chip">Norrvikens Scen</span>
-    <span class="client-chip">Christmas Night</span>
-    <span class="client-chip">Dad Harmony</span>
-    <span class="client-chip">Jill Johnson</span>
-    <span class="client-chip">Berghs School of Communication</span>
-    <span class="client-chip">TRE</span>
-    <span class="client-chip">DN Galan</span>
-    <span class="client-chip">Svanen</span>
+  <div class="clients-list">
+    <span class="client-name">Diggiloo</span>
+    <span class="client-name">Ving</span>
+    <span class="client-name">Orup</span>
+    <span class="client-name">Klas Hallberg</span>
+    <span class="client-name">Draken Live</span>
+    <span class="client-name">Krall Entertainment</span>
+    <span class="client-name">Solliden Sessions</span>
+    <span class="client-name">Naturscen Skuleberget</span>
+    <span class="client-name">Norrvikens Scen</span>
+    <span class="client-name">Christmas Night</span>
+    <span class="client-name">Dad Harmony</span>
+    <span class="client-name">Jill Johnson</span>
+    <span class="client-name">Berghs</span>
+    <span class="client-name">TRE</span>
+    <span class="client-name">DN Galan</span>
+    <span class="client-name">Svanen</span>
   </div>
 </section>
 
-<!-- OM KARIN -->
+<!-- ABOUT -->
 <section class="about-section" id="om">
-  <div class="about-text">
-    <p class="section-label">Om Karin</p>
-    <h2>Struktur i kreativt kaos</h2>
-    <p>Med <strong>15+ års erfarenhet av sociala medier</strong> navigerar jag algoritmerna och sätter strategin för framtidens sociala medie-närvaro. Många kan skapa ett enskilt viralt inlägg eller hantera en publiceringsplan – min styrka är att göra båda delarna samtidigt.</p>
-    <p>Min djupaste expertis finns inom <strong>upplevelseindustrin</strong> – resa, hotell och underhållning. Jag har styrt över 25 sociala kanaler och lett kommunikationen inom komplexa organisationer.</p>
-    <p>Jag föreläser också om sociala medier och digital kommunikation – på Berghs, Webbdagarna, för Google och på internationella event.</p>
-    <div class="services">
-      <div class="service-item"><span class="service-dot"></span>Strategi & tonalitet</div>
-      <div class="service-item"><span class="service-dot"></span>Engagerande content-produktion</div>
-      <div class="service-item"><span class="service-dot"></span>Community & affärsutveckling</div>
-      <div class="service-item"><span class="service-dot"></span>Löpande kanalhantering</div>
-      <div class="service-item"><span class="service-dot"></span>Föreläsningar & workshops</div>
+  <div class="about-left reveal">
+    <p class="about-label">Om Karin</p>
+    <h2>
+      STRUKTUR
+      <em>i kreativt kaos</em>
+    </h2>
+    <div class="quote-block">
+      <blockquote>"Karin visste precis hur hon skulle göra för att engagera oss – alltifrån egna erfarenheter och nytänkande uppgifter. Nyfiken och vass på sin sak – en grym inspirationskälla helt enkelt!"</blockquote>
+      <cite>Nea Nantell – Digital Kommunikation, Berghs School of Communication</cite>
     </div>
   </div>
-  <div class="about-quote">
-    <p class="quote-text">"Karin är social och inte rädd för att vara personlig. Hon visste precis hur hon skulle göra för att engagera oss – alltifrån egna erfarenheter och nytänkande uppgifter. Nyfiken och vass på sin sak – en grym inspirationskälla helt enkelt!"</p>
-    <p class="quote-source">Nea Nantell – student, Digital Kommunikation på Berghs School of Communication</p>
+  <div class="about-right reveal">
+    <p>Med <strong>15+ års erfarenhet</strong> navigerar jag algoritmerna och sätter strategin för framtidens sociala medie-närvaro. Många kan skapa ett enskilt viralt inlägg eller hantera en publiceringsplan – min styrka är att göra <strong>båda delarna samtidigt</strong>.</p>
+    <p>Min djupaste expertis finns inom <strong>upplevelseindustrin</strong> – resa, hotell och underhållning. Jag har styrt över 25 sociala kanaler och lett kommunikationen inom komplexa organisationer.</p>
+    <p>Jag föreläser om sociala medier och digital kommunikation – på Berghs, Webbdagarna, för Google och på internationella event.</p>
+    <div class="services-list">
+      <span class="svc">Strategi & tonalitet</span>
+      <span class="svc">Content-produktion</span>
+      <span class="svc">Community-hantering</span>
+      <span class="svc">Kanalstrategi</span>
+      <span class="svc">Föreläsningar</span>
+      <span class="svc">Workshops</span>
+    </div>
   </div>
 </section>
 
 <!-- CTA -->
 <section class="cta-section">
-  <p class="section-label">Redo att börja?</p>
-  <h2>Redo att skjuta igång<br>ditt nästa projekt?</h2>
-  <p>Hör av dig – jag återkommer inom ett par dagar.</p>
-  <a href="kontakt.html" class="btn">Skicka ett meddelande 🚀</a>
+  <div class="cta-left reveal">
+    <h2>Nästa<br><span>Projekt?</span></h2>
+  </div>
+  <div class="cta-right reveal">
+    <a href="mailto:karin.nyman.eriksson@gmail.com" class="cta-link">
+      karin.nyman.eriksson@gmail.com
+      <span class="arrow">→</span>
+    </a>
+    <a href="tel:0704590409" class="cta-link">
+      070 459 04 09
+      <span class="arrow">→</span>
+    </a>
+    <a href="kontakt.html" class="btn-primary">Skicka ett meddelande ★</a>
+  </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
   <div class="footer-links">
     <a href="https://www.instagram.com/karinkomet" target="_blank">@karinkomet</a>
-    <a href="mailto:karin.nyman.eriksson@gmail.com">karin.nyman.eriksson@gmail.com</a>
-    <a href="tel:0704590409">070 459 04 09</a>
+    <a href="mailto:karin.nyman.eriksson@gmail.com">E-post</a>
+    <a href="tel:0704590409">Telefon</a>
+    <a href="https://www.karinkomet.se" target="_blank">karinkomet.se</a>
   </div>
-  <small>© 2025 Karin Nyman · karinkomet.se</small>
+  <small>© 2025 Karin Nyman</small>
 </footer>
 
-
 <script async src="//www.instagram.com/embed.js"></script>
+
+<script>
+  // Custom cursor + comet trail
+  const cursor = document.getElementById('cursor');
+  const trail  = document.getElementById('cursor-trail');
+  let mx = 0, my = 0, px = 0, py = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+  });
+
+  function animateTrail() {
+    const dx = mx - px, dy = my - py;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    const angle = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+    px += dx * .15; py += dy * .15;
+    trail.style.left    = px + 'px';
+    trail.style.top     = py + 'px';
+    trail.style.height  = Math.min(dist * 2.5, 60) + 'px';
+    trail.style.transform = `translate(-50%, 0) rotate(${angle}deg)`;
+    trail.style.opacity = Math.min(dist / 30, .6);
+    requestAnimationFrame(animateTrail);
+  }
+  animateTrail();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '10px'; cursor.style.height = '10px'; });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: .08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
 </body>
 </html>
