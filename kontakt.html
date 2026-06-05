@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontakt – Karin Nyman</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --midnight:  #0B192C;
+      --pink:      #FF007F;
+      --cream:     #F7EFE5;
+      --mid-blue:  #162840;
+      --muted:     #8fa3bb;
+    }
+
+    body {
+      background: var(--midnight);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2.5rem;
+      border-bottom: 1px solid rgba(247,239,229,.08);
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--pink); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    nav a {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    nav a:hover,
+    nav a.active { color: var(--cream); }
+    nav a.active { color: var(--pink); }
+
+    /* ── MAIN SECTION ── */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 1.5rem 6rem;
+    }
+
+    /* Subtle comet trail decoration */
+    .comet-trail {
+      position: absolute;
+      top: 18%;
+      right: 8%;
+      width: 180px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--pink));
+      border-radius: 999px;
+      opacity: .35;
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+
+    .comet-trail::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 7px;
+      background: var(--pink);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--pink), 0 0 24px var(--pink);
+    }
+
+    .section-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      text-align: center;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .ingress {
+      font-size: 1rem;
+      color: var(--muted);
+      text-align: center;
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+
+    /* ── FORM ── */
+    form {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      background: var(--mid-blue);
+      border: 1px solid rgba(247,239,229,.12);
+      border-radius: 8px;
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      font-size: .95rem;
+      padding: .85rem 1rem;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      width: 100%;
+    }
+
+    input::placeholder,
+    textarea::placeholder { color: rgba(247,239,229,.3); }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(255,0,127,.15);
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238fa3bb' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      cursor: pointer;
+    }
+
+    select option { background: var(--mid-blue); }
+
+    textarea { resize: vertical; min-height: 130px; }
+
+    .btn {
+      margin-top: .5rem;
+      background: var(--pink);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(255,0,127,.3);
+    }
+
+    .btn:hover {
+      background: #e6006e;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(255,0,127,.45);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--mid-blue);
+      border-top: 1px solid rgba(247,239,229,.07);
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .footer-contact {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    .footer-contact a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .footer-contact a:hover { color: var(--pink); }
+
+    footer small {
+      font-size: .75rem;
+      color: rgba(143,163,187,.5);
+      letter-spacing: .05em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 560px) {
+      .row { grid-template-columns: 1fr; }
+      nav ul { gap: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="comet-trail"></div>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#" class="logo">Karin<span>★</span>Komet</a>
+    <ul>
+      <li><a href="#">Hem</a></li>
+      <li><a href="#">Om Karin</a></li>
+      <li><a href="#">Cases</a></li>
+      <li><a href="#" class="active">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- KONTAKTSEKTION -->
+  <main>
+    <p class="section-label">Kontakt</p>
+    <h1>Redo att skjuta igång<br>ditt nästa projekt?</h1>
+    <p class="ingress">Skriv ett meddelande – jag återkommer inom ett par dagar och vi ser om det finns ett match.</p>
+
+    <form>
+      <div class="row">
+        <label>
+          Namn
+          <input type="text" placeholder="Ditt namn" required />
+        </label>
+        <label>
+          E-post
+          <input type="email" placeholder="din@epost.se" required />
+        </label>
+      </div>
+
+      <label>
+        Ämne
+        <select required>
+          <option value="" disabled selected>Välj ett ämne</option>
+          <option>Strategi & tonalitet</option>
+          <option>Content-produktion</option>
+          <option>Föreläsning eller workshop</option>
+          <option>Löpande sociala medier</option>
+          <option>Övrigt</option>
+        </select>
+      </label>
+
+      <label>
+        Meddelande
+        <textarea placeholder="Berätta kort om ditt projekt eller din fråga…" required></textarea>
+      </label>
+
+      <button type="submit" class="btn">Skicka meddelande 🚀</button>
+    </form>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-contact">
+      <a href="https://www.instagram.com/karinkomet" target="_blank">@karinkomet</a>
+      <a href="mailto:karin.nyman.eriksson@gmail.com">karin.nyman.eriksson@gmail.com</a>
+      <a href="tel:0704590409">070 459 04 09</a>
+    </div>
+    <small>© 2025 Karin Nyman · karinkomet.se</small>
+  </footer>
+
+</body>
+</html>
